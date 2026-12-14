@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": false,
+  "baseBranches": ["eval-base"],
+  "packageRules": [
+    {
+      "description": "Warden eval repo (D-47): only the jira.js upgrade the maintainer made upstream",
+      "matchPackageNames": ["*"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["jira.js"],
+      "enabled": true,
+      "allowedVersions": "^6.0.0",
+      "automerge": false
+    }
+  ]
+}
