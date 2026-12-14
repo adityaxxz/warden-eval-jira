@@ -21,8 +21,9 @@
         "jira.js"
       ],
       "enabled": true,
-      "allowedVersions": "^6.0.0",
-      "automerge": false
+      "allowedVersions": "6.1.0",
+      "automerge": false,
+      "description": "The exact version the upstream maintainer upgraded to (6.1.0), so the case matches their fix"
     }
   ]
 }
