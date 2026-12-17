@@ -1,6 +1,6 @@
 import {type ApiResult, type AuthConfig, buildAuthHeader} from '@hesed/plugin-lib'
 import fs from 'fs-extra'
-import {Version3Client} from 'jira.js'
+import {createCloudClient, type CloudClient} from 'jira.js'
 import {Buffer} from 'node:buffer'
 import path from 'node:path'
 
@@ -13,7 +13,7 @@ import {defaultFields, processIssueRenderedAndFields} from '../utils.js'
  * Provides core Jira API operations with formatting
  */
 export class JiraApi {
-  private client?: Version3Client
+  private client?: CloudClient
   private readonly config: AuthConfig
 
   constructor(config: AuthConfig) {
@@ -48,7 +48,7 @@ export class JiraApi {
       const fileName = path.basename(filePath)
 
       const response = await client.issueAttachments.addAttachment({
-        attachment: {
+        attachments: {
           file: fileContent,
           filename: fileName,
         },
@@ -417,7 +417,7 @@ export class JiraApi {
   /**
    * Get or create Jira client
    */
-  getClient(): Version3Client {
+  getClient(): CloudClient {
     if (this.client) {
       return this.client
     }
@@ -444,7 +444,7 @@ export class JiraApi {
           host: this.config.host!,
         }
 
-    this.client = new Version3Client(options)
+    this.client = createCloudClient(options)
 
     return this.client
   }

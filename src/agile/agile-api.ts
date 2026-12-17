@@ -1,6 +1,6 @@
 import {type ApiResult, type AuthConfig} from '@hesed/plugin-lib'
-import {AgileClient} from 'jira.js'
-import {type Issue} from 'jira.js/version3/models/issue'
+import {createAgileClient, type AgileClient} from 'jira.js'
+import {type Issue} from 'jira.js/cloud'
 
 import {buildProxyRequestConfig} from '../proxy.js'
 import {defaultFields, processIssueRenderedAndFields} from '../utils.js'
@@ -186,7 +186,7 @@ export class AgileApi {
           host: this.config.host!,
         }
 
-    this.client = new AgileClient(options)
+    this.client = createAgileClient(options)
 
     return this.client
   }
